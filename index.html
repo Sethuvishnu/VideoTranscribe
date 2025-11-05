@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AT Video Transcription</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>AT Video Transcription</h1>
+            <p>Upload videos or use Google Drive to get instant transcripts</p>
+        </header>
+        <form>
+  <input type="file" id="videoInput" accept="video/*" required />
+  <button type="submit">Upload Video</button>
+</form>
+
+
+        <div class="main-card">
+            <div class="card-header">
+                <span class="cloud-icon">🎬</span>
+                <h2>Upload Video</h2>
+            </div>
+
+            <!-- File Upload Section -->
+            <div class="form-group">
+                <label>Upload Video File</label>
+                <div class="file-input-wrapper">
+                    <input type="file" id="video-upload" accept="video/*">
+                    <label for="video-upload" class="file-label">
+                        <span class="folder-icon">📁</span>
+                        <span id="file-label-text">Choose Video File</span>
+                    </label>
+                </div>
+                <div id="file-name" class="file-name-display"></div>
+            </div>
+
+            <!-- Divider -->
+            <div class="divider">
+                <span>OR</span>
+            </div>
+
+            <!-- Google Drive Upload Section -->
+            <div class="form-group">
+                <label>Upload from Google Drive</label>
+                <div class="file-input-wrapper">
+                    <button type="button" id="google-drive-btn" class="file-label" style="border-style: solid;">
+                        <span class="folder-icon">☁️</span>
+                        <span>Choose from Google Drive</span>
+                    </button>
+                </div>
+                <div id="drive-file-name" class="file-name-display"></div>
+            </div>
+
+            <!-- Transcribe Button -->
+            <button class="btn" id="transcribe-btn" disabled>
+                Generate Transcript
+            </button>
+
+            <!-- Status Display -->
+            <div id="status" class="status-text">Please upload a video or choose from Google Drive</div>
+
+            <!-- Transcript Output -->
+            <div class="form-group" id="transcript-section" style="display: none;">
+                <label>Generated Transcript</label>
+                <textarea id="transcript-output" readonly placeholder="Your transcript will appear here..."></textarea>
+                <button class="btn btn-copy" id="copy-btn">Copy Transcript</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden video element for audio processing -->
+    <video id="video-player" style="display: none;"></video>
+
+    <!-- Google Drive Picker API -->
+    <script src="https://apis.google.com/js/api.js"></script>
+    <script src="https://accounts.google.com/gsi/client"></script>
+
+    <script src="script.js">
+    
+    </script>
+</body>
+
+</html>
